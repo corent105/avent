@@ -9,23 +9,13 @@ const sprig =
     `<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'><g fill='none' stroke='%238d5a7e' stroke-width='1.2' stroke-linecap='round'><path d='M40 36 C 40 20 28 12 14 10'/><path d='M40 36 C 40 20 52 12 66 10'/><circle cx='14' cy='10' r='4' fill='%23c98bb3' stroke='none'/><circle cx='66' cy='10' r='4' fill='%23c98bb3' stroke='none'/><circle cx='40' cy='6' r='5' fill='%238d5a7e' stroke='none'/><path d='M30 24 l-10 -2 M50 24 l10 -2'/></g></svg>`
   );
 
-// Les différentes façons d'ouvrir la porte — toutes sont des portes qui
-// s'ouvrent, tirées au hasard à chaque ouverture.
-const DOOR_STYLES = [
-  "double", // deux battants
-  "left", // porte simple à gauche
-  "right", // porte simple à droite
-  "updown", // deux volets haut/bas
-  "flapup", // volet qui se soulève
-  "spin", // la porte pivote
-  "quad", // quatre volets
-] as const;
-type DoorStyle = (typeof DOOR_STYLES)[number];
+// La porte s'ouvre TOUJOURS pareil (deux battants). Ce qui change à chaque
+// fois, c'est la façon dont la surprise apparaît à l'intérieur.
+const REVEALS = ["rise", "pop", "zoom", "flip", "swing", "unfold"] as const;
+type Reveal = (typeof REVEALS)[number];
 
-// Ce qui « sort » de la porte (ou rien). Confettis et étincelles sont un peu
-// plus fréquents que « rien ».
+// Et ce qui « sort » de la porte (ou rien), tiré au hasard lui aussi.
 const BURSTS = ["none", "confetti", "sparkles", "confetti", "sparkles"] as const;
-type Burst = (typeof BURSTS)[number];
 
 const CONFETTI_COLORS = [
   "#e3b7d0",
@@ -47,37 +37,6 @@ function youTubeEmbed(url: string): string | null {
   return m ? `https://www.youtube.com/embed/${m[1]}` : null;
 }
 
-function Leaves({ style }: { style: DoorStyle }) {
-  switch (style) {
-    case "double":
-      return (
-        <>
-          <div className="leaf l" aria-hidden="true" />
-          <div className="leaf r" aria-hidden="true" />
-        </>
-      );
-    case "updown":
-      return (
-        <>
-          <div className="leaf t" aria-hidden="true" />
-          <div className="leaf b" aria-hidden="true" />
-        </>
-      );
-    case "quad":
-      return (
-        <>
-          <div className="leaf tl" aria-hidden="true" />
-          <div className="leaf tr" aria-hidden="true" />
-          <div className="leaf bl" aria-hidden="true" />
-          <div className="leaf br" aria-hidden="true" />
-        </>
-      );
-    default:
-      // left, right, flapup, spin : un seul battant pleine taille
-      return <div className="leaf full" aria-hidden="true" />;
-  }
-}
-
 export default function DayModal({
   day,
   onClose,
@@ -87,9 +46,9 @@ export default function DayModal({
 }) {
   const [open, setOpen] = useState(false);
 
-  // Tirage de l'animation, figé pour toute la durée de l'ouverture.
+  // Tirage de l'animation intérieure, figé pour toute la durée de l'ouverture.
   const anim = useMemo(() => {
-    const door = pick(DOOR_STYLES);
+    const reveal: Reveal = pick(REVEALS);
     const burst = pick(BURSTS);
     const confetti =
       burst === "confetti"
@@ -105,10 +64,10 @@ export default function DayModal({
         ? Array.from({ length: 22 }, () => ({
             left: `${rand(6, 94).toFixed(1)}%`,
             top: `${rand(6, 94).toFixed(1)}%`,
-            d: `${rand(0, 0.5).toFixed(2)}s`,
+            d: `${rand(0, 0.7).toFixed(2)}s`,
           }))
         : [];
-    return { door, burst, confetti, sparkles };
+    return { reveal, burst, confetti, sparkles };
   }, []);
 
   // Lance l'ouverture juste après le montage.
@@ -131,7 +90,7 @@ export default function DayModal({
   return (
     <div className="overlay" onClick={onClose}>
       <div
-        className={`scene v-${anim.door} ${open ? "open" : ""}`}
+        className={`scene r-${anim.reveal} ${open ? "open" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="card">
@@ -167,8 +126,9 @@ export default function DayModal({
           </button>
         </div>
 
-        {/* La/les porte(s) qui s'ouvrent, par-dessus la carte */}
-        <Leaves style={anim.door} />
+        {/* La porte : deux battants qui s'écartent (toujours identique) */}
+        <div className="leaf l" aria-hidden="true" />
+        <div className="leaf r" aria-hidden="true" />
         <span className="cover-num" aria-hidden="true">
           {day.day}
         </span>

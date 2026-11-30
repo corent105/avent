@@ -266,12 +266,10 @@ body {
   position: relative;
   width: min(560px, 94vw);
   perspective: 1500px;
-  transform-style: preserve-3d;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   LA PORTE — toujours la même ouverture : deux battants qui s'écartent.
-   (lente et douce)
+   LA PORTE — deux battants qui s'écartent, toujours pareil.
    ───────────────────────────────────────────────────────────────────────── */
 .leaf {
   position: absolute;
@@ -283,8 +281,7 @@ body {
   background-image: url("/toile-de-jouy.svg");
   background-size: 160px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  transition: transform 1.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 1.5s ease;
+  transition: transform 1.3s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.3s ease;
   backface-visibility: hidden;
 }
 .leaf::before {
@@ -337,10 +334,8 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   L'INTÉRIEUR — c'est CE qui change à chaque fois : la façon dont la
-   surprise apparaît une fois les battants ouverts. Classe .r-<style>.
-   La surprise entre APRÈS que la porte a commencé à s'ouvrir (délai), et
-   l'animation est volontairement lente.
+   LA CARTE — le contenu n'est JAMAIS déformé : il apparaît juste en fondu,
+   sans aucune transformation (pas de zoom, pas de rotation).
    ───────────────────────────────────────────────────────────────────────── */
 .card {
   position: relative;
@@ -354,129 +349,198 @@ body {
   overflow-y: auto;
   border: 1px solid rgba(141, 90, 126, 0.25);
   opacity: 0;
-  transition: opacity 1s ease 0.75s, transform 1s ease 0.75s;
+  transition: opacity 0.6s ease 0.55s;
 }
 .scene.open .card {
   opacity: 1;
-  transform: none;
 }
 
-/* 1. Monte doucement comme si la surprise sortait de la boîte */
-.scene.r-rise .card {
-  transform: translateY(52px) scale(0.97);
-}
-
-/* 2. Surgit avec un petit rebond */
-.scene.r-pop .card {
-  transform: scale(0.5);
-}
-.scene.r-pop.open .card {
-  transition: opacity 0.6s ease 0.7s,
-    transform 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s;
-}
-
-/* 3. Gros plan qui se pose en douceur */
-.scene.r-zoom .card {
-  transform: scale(1.22);
-}
-.scene.r-zoom.open .card {
-  transition: opacity 1.1s ease 0.7s, transform 1.2s ease 0.7s;
-}
-
-/* 4. Se redresse vers toi (bascule 3D) */
-.scene.r-flip .card {
-  transform: perspective(1000px) rotateX(-42deg);
-  transform-origin: center bottom;
-}
-.scene.r-flip.open .card {
-  transition: opacity 1s ease 0.75s,
-    transform 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) 0.75s;
-}
-
-/* 5. Arrive en se balançant légèrement */
-.scene.r-swing .card {
-  transform: rotate(-7deg) translateY(36px);
-}
-.scene.r-swing.open .card {
-  transition: opacity 1s ease 0.75s,
-    transform 1.2s cubic-bezier(0.34, 1.3, 0.64, 1) 0.75s;
-}
-
-/* 6. Se déplie depuis le haut */
-.scene.r-unfold .card {
-  transform: scaleY(0.55);
-  transform-origin: top center;
-}
-.scene.r-unfold.open .card {
-  transition: opacity 0.9s ease 0.75s,
-    transform 1.2s cubic-bezier(0.3, 0.8, 0.3, 1) 0.75s;
-}
-
-/* ══ BONUS : « quelque chose qui sort » quand la porte s'ouvre ══════════ */
-
-/* Étincelles dorées */
-.sparkles {
+/* ══════════════════════════════════════════════════════════════════════════
+   CE QUI SORT DE LA PORTE — tiré au hasard à chaque ouverture.
+   Confettis, émojis, cœurs qui montent, étoiles filantes, rebonds.
+   Tout est par-dessus la carte (z-index 6) et n'affecte pas le contenu.
+   ══════════════════════════════════════════════════════════════════════════ */
+.fx {
   position: absolute;
   inset: 0;
   z-index: 6;
   pointer-events: none;
-}
-.sparkles span {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, var(--gold) 45%, transparent 72%);
-  opacity: 0;
-  transform: scale(0);
-}
-.scene.open .sparkles span {
-  animation: twinkle 1.5s ease forwards;
-  animation-delay: calc(0.6s + var(--d));
-}
-@keyframes twinkle {
-  0% {
-    opacity: 0;
-    transform: scale(0) rotate(0deg);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1.5) rotate(90deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(180deg);
-  }
+  overflow: hidden;
+  border-radius: 18px;
 }
 
-/* Confettis qui jaillissent du centre */
-.confetti {
+/* ── Confettis : jaillissent du centre ──────────────────────────────────── */
+.fx.confetti span {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 6;
-  pointer-events: none;
-}
-.confetti span {
-  position: absolute;
   width: 9px;
   height: 14px;
   border-radius: 2px;
   opacity: 0;
   transform: translate(-50%, -50%);
 }
-.scene.open .confetti span {
-  animation: burst 1.5s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
-  animation-delay: 0.55s;
+.scene.open .fx.confetti span {
+  animation: confettiBurst 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+  animation-delay: 0.5s;
 }
-@keyframes burst {
+@keyframes confettiBurst {
   0% {
     opacity: 1;
     transform: translate(-50%, -50%) rotate(0deg) scale(0.4);
   }
   100% {
     opacity: 0;
-    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1);
+    transform: translate(
+        calc(-50% + var(--tx)),
+        calc(-50% + var(--ty))
+      )
+      rotate(var(--rot)) scale(1);
+  }
+}
+
+/* ── Émojis / smileys : jaillissent du centre en tournoyant ─────────────── */
+.fx.emojis span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.scene.open .fx.emojis span {
+  animation: emojiBurst 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  animation-delay: 0.5s;
+}
+@keyframes emojiBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--tx)),
+        calc(-50% + var(--ty))
+      )
+      scale(1) rotate(var(--rot));
+  }
+}
+
+/* ── Cœurs qui montent en flottant ──────────────────────────────────────── */
+.fx.hearts span {
+  position: absolute;
+  bottom: 6%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(0);
+}
+.scene.open .fx.hearts span {
+  animation: heartFloat var(--dur) ease-in forwards;
+  animation-delay: calc(0.5s + var(--d));
+}
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -300px) scale(1);
+  }
+}
+
+/* ── Étoiles filantes : traversent en diagonale ─────────────────────────── */
+.fx.stars span {
+  position: absolute;
+  left: -16%;
+  width: 90px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  transform: rotate(20deg);
+}
+.fx.stars span::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9),
+    0 0 4px 1px var(--gold-soft);
+}
+.scene.open .fx.stars span {
+  animation: shoot var(--dur) ease-in forwards;
+  animation-delay: calc(0.4s + var(--d));
+}
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(20deg) scaleX(0.3);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(20deg) scaleX(1);
+  }
+}
+
+/* ── Rebonds : des émojis tombent et rebondissent ───────────────────────── */
+.fx.bounce span {
+  position: absolute;
+  top: -14%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+}
+.scene.open .fx.bounce span {
+  animation: dropBounce 1.9s forwards;
+  animation-delay: var(--d);
+}
+@keyframes dropBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.85);
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(var(--drop)) scale(1);
+  }
+  60% {
+    transform: translateY(calc(var(--drop) - 34px)) scale(1);
+  }
+  72% {
+    transform: translateY(var(--drop)) scale(1);
+  }
+  83% {
+    transform: translateY(calc(var(--drop) - 14px));
+  }
+  92% {
+    transform: translateY(var(--drop));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--drop)) scale(1);
   }
 }
 
@@ -565,7 +629,7 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Accessibilité : « réduire les animations » → ouverture en fondu simple
+   Accessibilité : « réduire les animations »
    ───────────────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .door.today {
@@ -576,14 +640,7 @@ body {
     transform: none !important;
     transition: opacity 0.5s ease !important;
   }
-  .confetti span,
-  .sparkles span {
+  .fx {
     display: none !important;
-  }
-  .scene .card {
-    transform: none !important;
-  }
-  .scene.open .card {
-    transition: opacity 0.5s ease 0.3s !important;
   }
 }

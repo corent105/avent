@@ -47,7 +47,7 @@ export const DAYS: Day[] = [
     title: "2 décembre",
     image: "/media/jour-02.jpg",
     message:
-      "Regarde comme tu es radieuse, mon amour.\n\nTon sourire illumine tout, et j'ai la chance de l'avoir à mes côtés chaque jour. Tu es belle, dedans comme dehors 💛",
+      "Regarde comme tu es radieuse, mon amour.\n\nTon sourire illumine tout, et j'ai la chance de l'avoir à mes côtés chaque jour. Ne doute pas de toi car tu as une force incroyable en toi 💛",
   },
   { day: 3, title: "3 décembre", message: "Surprise à venir… 💛" },
   { day: 4, title: "4 décembre", message: "Surprise à venir… 💛" },

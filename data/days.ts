@@ -33,6 +33,7 @@ export const DAYS: Day[] = [
   {
     day: 1,
     title: "1er décembre",
+    image: "/media/jour-01.jpg",
     message:
       "Mon amour,\n\nPendant tout le mois de décembre, tu auras une petite surprise par jour, rien que pour toi. Reviens chaque matin ouvrir ta case 💛\n\nJoyeux premier jour de l'Avent, Sandrine.",
   },

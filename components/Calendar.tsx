@@ -101,7 +101,11 @@ export default function Calendar() {
       </div>
 
       {selectedDay && (
-        <DayModal day={selectedDay} onClose={() => setSelected(null)} />
+        <DayModal
+          key={selected}
+          day={selectedDay}
+          onClose={() => setSelected(null)}
+        />
       )}
     </>
   );

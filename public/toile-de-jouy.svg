@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Motif façon toile de Jouy, trait fin mauve. Tuile répétable 240x240. -->
+  <g fill="none" stroke="#8d5a7e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+
+    <!-- Branche fleurie (haut-gauche) -->
+    <path d="M30 40 C 42 30, 54 34, 60 48 C 66 62, 58 74, 46 76" />
+    <path d="M60 48 C 72 44, 82 50, 84 62" />
+    <path d="M46 76 C 40 86, 44 96, 54 100" />
+    <!-- fleurs (petits bouquets de pétales) -->
+    <g>
+      <circle cx="30" cy="40" r="3.2" fill="#8d5a7e" stroke="none"/>
+      <path d="M30 40 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" />
+      <path d="M21 40 l-5 0 M39 40 l5 0 M30 31 l0 -5 M30 49 l0 5" />
+    </g>
+    <g>
+      <circle cx="84" cy="62" r="2.8" fill="#8d5a7e" stroke="none"/>
+      <path d="M84 62 m-7.5 0 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0" />
+    </g>
+    <!-- feuilles -->
+    <path d="M55 55 C 50 48, 44 48, 40 52 C 46 56, 52 57, 55 55 Z" fill="#8d5a7e" stroke="none" opacity="0.5"/>
+    <path d="M70 46 C 74 40, 80 40, 84 44 C 79 48, 73 49, 70 46 Z" fill="#8d5a7e" stroke="none" opacity="0.5"/>
+
+    <!-- Petit oiseau (haut-droite) -->
+    <path d="M168 44 C 176 36, 190 36, 198 46 C 190 48, 184 52, 182 60 C 178 52, 172 48, 168 44 Z" />
+    <path d="M198 46 C 206 44, 214 48, 216 56" />
+    <circle cx="176" cy="44" r="1.6" fill="#8d5a7e" stroke="none"/>
+    <path d="M182 60 C 184 70, 190 76, 200 78" />
+    <!-- aile -->
+    <path d="M186 50 C 192 48, 200 50, 204 56" />
+
+    <!-- Noeud / ruban (bas-gauche) -->
+    <path d="M44 176 C 34 168, 34 184, 44 178 C 54 184, 54 168, 44 176 Z" />
+    <path d="M44 178 C 42 190, 38 198, 32 204 M44 178 C 46 190, 50 198, 56 204" />
+
+    <!-- Bouquet central (bas-droite) -->
+    <path d="M150 150 C 150 164, 158 174, 172 178 C 186 174, 194 164, 194 150" />
+    <path d="M172 178 L 172 206" />
+    <g>
+      <path d="M150 150 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" />
+      <circle cx="150" cy="150" r="2.6" fill="#8d5a7e" stroke="none"/>
+    </g>
+    <g>
+      <path d="M194 150 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" />
+      <circle cx="194" cy="150" r="2.6" fill="#8d5a7e" stroke="none"/>
+    </g>
+    <g>
+      <path d="M172 140 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" />
+      <circle cx="172" cy="140" r="3" fill="#8d5a7e" stroke="none"/>
+    </g>
+    <path d="M160 184 C 154 182, 150 186, 150 192 C 156 192, 160 188, 160 184 Z" fill="#8d5a7e" stroke="none" opacity="0.5"/>
+    <path d="M184 184 C 190 182, 194 186, 194 192 C 188 192, 184 188, 184 184 Z" fill="#8d5a7e" stroke="none" opacity="0.5"/>
+
+    <!-- petites brindilles de liaison -->
+    <path d="M110 100 C 118 108, 118 118, 110 126 C 102 118, 102 108, 110 100 Z" fill="#8d5a7e" stroke="none" opacity="0.45"/>
+    <path d="M120 112 l16 0 M104 112 l-16 0" opacity="0.6"/>
+    <circle cx="110" cy="92" r="2.2" fill="#8d5a7e" stroke="none"/>
+    <circle cx="110" cy="134" r="2.2" fill="#8d5a7e" stroke="none"/>
+
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+// ════════════════════════════════════════════════════════════════════════════
+//
+//   LE CONTENU DES CASES  —  c'est ICI que tu remplis chaque jour 💛
+//
+//   Pour chaque jour, tous les champs sont OPTIONNELS. Tu mets ce que tu veux :
+//   juste un petit mot, ou une photo, ou un audio, ou tout à la fois. Ce qui
+//   est renseigné s'affiche, le reste est ignoré.
+//
+//     title   : un petit titre affiché en haut de la surprise
+//     message : un mot doux (les retours à la ligne sont respectés)
+//     image   : une photo. Mets le fichier dans  public/media/  puis écris
+//               par ex.  image: "/media/jour-04.jpg"
+//     audio   : un son/vocal. Pareil :  audio: "/media/jour-07.mp3"
+//     video   : une vidéo (fichier local  "/media/jour-12.mp4"  ou lien YouTube)
+//     caption : une légende affichée sous la photo / la vidéo
+//
+//   Tu peux remplir les jours au fur et à mesure : tant qu'un jour n'est pas
+//   « arrivé », Sandrine ne peut pas l'ouvrir de toute façon.
+//
+// ════════════════════════════════════════════════════════════════════════════
+
+export type Day = {
+  day: number;
+  title?: string;
+  message?: string;
+  image?: string;
+  audio?: string;
+  video?: string;
+  caption?: string;
+};
+
+export const DAYS: Day[] = [
+  {
+    day: 1,
+    title: "1er décembre",
+    message:
+      "Mon amour,\n\nPendant tout le mois de décembre, tu auras une petite surprise par jour, rien que pour toi. Reviens chaque matin ouvrir ta case 💛\n\nJoyeux premier jour de l'Avent, Sandrine.",
+  },
+
+  // ────────────────────────────────────────────────────────────────────────
+  // Les jours suivants sont des brouillons : remplace-les quand tu as l'idée.
+  // (Sandrine ne les verra qu'à partir de leur date.)
+  // ────────────────────────────────────────────────────────────────────────
+  { day: 2, title: "2 décembre", message: "Surprise à venir… 💛" },
+  { day: 3, title: "3 décembre", message: "Surprise à venir… 💛" },
+  { day: 4, title: "4 décembre", message: "Surprise à venir… 💛" },
+  { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
+  { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },
+  { day: 7, title: "7 décembre", message: "Surprise à venir… 💛" },
+  { day: 8, title: "8 décembre", message: "Surprise à venir… 💛" },
+  { day: 9, title: "9 décembre", message: "Surprise à venir… 💛" },
+  { day: 10, title: "10 décembre", message: "Surprise à venir… 💛" },
+  { day: 11, title: "11 décembre", message: "Surprise à venir… 💛" },
+  { day: 12, title: "12 décembre", message: "Surprise à venir… 💛" },
+  { day: 13, title: "13 décembre", message: "Surprise à venir… 💛" },
+  { day: 14, title: "14 décembre", message: "Surprise à venir… 💛" },
+  { day: 15, title: "15 décembre", message: "Surprise à venir… 💛" },
+  { day: 16, title: "16 décembre", message: "Surprise à venir… 💛" },
+  { day: 17, title: "17 décembre", message: "Surprise à venir… 💛" },
+  { day: 18, title: "18 décembre", message: "Surprise à venir… 💛" },
+  { day: 19, title: "19 décembre", message: "Surprise à venir… 💛" },
+  { day: 20, title: "20 décembre", message: "Surprise à venir… 💛" },
+  { day: 21, title: "21 décembre", message: "Surprise à venir… 💛" },
+  { day: 22, title: "22 décembre", message: "Surprise à venir… 💛" },
+  { day: 23, title: "23 décembre", message: "Surprise à venir… 💛" },
+  {
+    day: 24,
+    title: "24 décembre — Joyeux Noël",
+    message:
+      "On y est, mon amour. Joyeux Noël Sandrine 💛\n\nMerci d'avoir ouvert une petite porte chaque jour avec moi.",
+  },
+];
+
+export function getDay(day: number): Day | undefined {
+  return DAYS.find((d) => d.day === day);
+}

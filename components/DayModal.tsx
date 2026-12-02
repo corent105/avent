@@ -91,6 +91,7 @@ export default function DayModal({
   onClose: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [videoStarted, setVideoStarted] = useState(false);
 
   // Effet tiré au hasard, figé pour toute la durée de l'ouverture.
   const fx = useMemo(() => {
@@ -137,8 +138,24 @@ export default function DayModal({
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+            ) : day.poster && !videoStarted ? (
+              <button
+                type="button"
+                className="video-thumb"
+                style={{ backgroundImage: `url(${day.poster})` }}
+                onClick={() => setVideoStarted(true)}
+                aria-label="Lire la vidéo"
+              >
+                <span className="play-badge" aria-hidden="true" />
+              </button>
             ) : (
-              <video src={day.video} controls playsInline />
+              <video
+                src={day.video}
+                poster={day.poster}
+                controls
+                autoPlay={videoStarted}
+                playsInline
+              />
             ))}
 
           {day.caption && <p className="caption">{day.caption}</p>}

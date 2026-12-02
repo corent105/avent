@@ -12,6 +12,8 @@
 //               par ex.  image: "/media/jour-04.jpg"
 //     audio   : un son/vocal. Pareil :  audio: "/media/jour-07.mp3"
 //     video   : une vidéo (fichier local  "/media/jour-12.mp4"  ou lien YouTube)
+//     poster  : une image de couverture (miniature) pour la vidéo, avec un
+//               bouton play. Ex.  poster: "/media/jour-12-thumb.jpg"
 //     caption : une légende affichée sous la photo / la vidéo
 //
 //   Tu peux remplir les jours au fur et à mesure : tant qu'un jour n'est pas
@@ -26,6 +28,7 @@ export type Day = {
   image?: string;
   audio?: string;
   video?: string;
+  poster?: string;
   caption?: string;
 };
 
@@ -49,7 +52,12 @@ export const DAYS: Day[] = [
     message:
       "Regarde comme tu es radieuse, mon amour.\n\nTon sourire illumine tout, et j'ai la chance de l'avoir à mes côtés chaque jour. Ne doute pas de toi car tu as une force incroyable en toi 💛",
   },
-  { day: 3, title: "3 décembre", message: "Surprise à venir… 💛" },
+  {
+    day: 3,
+    title: "3 décembre",
+    video: "/media/jour-03.mp4",
+    poster: "/media/jour-03-thumb.jpg",
+  },
   { day: 4, title: "4 décembre", message: "Surprise à venir… 💛" },
   { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
   { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },

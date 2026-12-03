@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Day } from "@/data/days";
+import Puzzle from "./Puzzle";
 
 const sprig =
   "data:image/svg+xml;utf8," +
@@ -125,7 +126,17 @@ export default function DayModal({
 
           {day.title && <h2>{day.title}</h2>}
 
-          {day.image && (
+          {day.puzzle && (
+            <Puzzle
+              puzzleSrc={day.puzzle}
+              revealSrc={day.image}
+              caption={day.caption}
+              message={day.message}
+              storageKey={`avent-puzzle-${day.day}`}
+            />
+          )}
+
+          {!day.puzzle && day.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="photo" src={day.image} alt={day.caption || ""} />
           )}
@@ -158,11 +169,15 @@ export default function DayModal({
               />
             ))}
 
-          {day.caption && <p className="caption">{day.caption}</p>}
+          {!day.puzzle && day.caption && (
+            <p className="caption">{day.caption}</p>
+          )}
 
           {day.audio && <audio src={day.audio} controls preload="none" />}
 
-          {day.message && <p className="message">{day.message}</p>}
+          {!day.puzzle && day.message && (
+            <p className="message">{day.message}</p>
+          )}
 
           <button className="close" onClick={onClose}>
             Refermer la case

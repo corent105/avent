@@ -14,6 +14,9 @@
 //     video   : une vidéo (fichier local  "/media/jour-12.mp4"  ou lien YouTube)
 //     poster  : une image de couverture (miniature) pour la vidéo, avec un
 //               bouton play. Ex.  poster: "/media/jour-12-thumb.jpg"
+//     puzzle  : une image à reconstituer en petit jeu de puzzle. Une fois le
+//               puzzle terminé, la photo du champ « image » se dévoile.
+//               Ex.  puzzle: "/media/jour-04.jpg"
 //     caption : une légende affichée sous la photo / la vidéo
 //
 //   Tu peux remplir les jours au fur et à mesure : tant qu'un jour n'est pas
@@ -29,6 +32,7 @@ export type Day = {
   audio?: string;
   video?: string;
   poster?: string;
+  puzzle?: string;
   caption?: string;
 };
 
@@ -58,7 +62,14 @@ export const DAYS: Day[] = [
     video: "/media/jour-03.mp4",
     poster: "/media/jour-03-thumb.jpg",
   },
-  { day: 4, title: "4 décembre", message: "Surprise à venir… 💛" },
+  {
+    day: 4,
+    title: "4 décembre",
+    puzzle: "/media/jour-04.jpg",
+    image: "/media/jour-04-reveal.jpg",
+    message:
+      "Nos milliers de petites pièces éparpillées… et toi, patiente, qui les assembles une à une.\n\nC'est tout nous, ça : un peu de désordre, beaucoup de douceur, et au bout, un tableau magnifique 💛",
+  },
   { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
   { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },
   { day: 7, title: "7 décembre", message: "Surprise à venir… 💛" },

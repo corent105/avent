@@ -130,6 +130,7 @@ export default function DayModal({
             <Puzzle
               puzzleSrc={day.puzzle}
               revealSrc={day.image}
+              intro={day.puzzleIntro}
               caption={day.caption}
               message={day.message}
               storageKey={`avent-puzzle-${day.day}`}

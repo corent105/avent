@@ -692,6 +692,16 @@ body {
   margin: 0 auto 1rem;
 }
 
+.puzzle-intro {
+  margin: 0 auto 0.9rem;
+  max-width: 40ch;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  color: var(--mauve-deep);
+  font-style: italic;
+}
+
 .puzzle-stage {
   position: relative;
   width: 100%;

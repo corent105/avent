@@ -33,6 +33,7 @@ export type Day = {
   video?: string;
   poster?: string;
   puzzle?: string;
+  puzzleIntro?: string;
   caption?: string;
 };
 
@@ -67,8 +68,10 @@ export const DAYS: Day[] = [
     title: "4 décembre",
     puzzle: "/media/jour-04.jpg",
     image: "/media/jour-04-reveal.jpg",
+    puzzleIntro:
+      "Celui-ci, promis, tu le finis avant Noël 😏\n— pas comme nos 3000 pièces commencées il y a presque un an…",
     message:
-      "Nos milliers de petites pièces éparpillées… et toi, patiente, qui les assembles une à une.\n\nC'est tout nous, ça : un peu de désordre, beaucoup de douceur, et au bout, un tableau magnifique 💛",
+      "Avoue que tu m'as un peu laissé faire tout seul… et c'est très bien comme ça 😏\n\nC'est tout nous, ça : un peu de désordre, beaucoup de douceur, et au bout, un tableau magnifique 💛",
   },
   { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
   { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },

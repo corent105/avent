@@ -41,12 +41,14 @@ function tilePosition(piece: number) {
 export default function Puzzle({
   puzzleSrc,
   revealSrc,
+  intro,
   caption,
   message,
   storageKey,
 }: {
   puzzleSrc: string;
   revealSrc?: string;
+  intro?: string;
   caption?: string;
   message?: string;
   storageKey?: string;
@@ -122,6 +124,8 @@ export default function Puzzle({
 
   return (
     <div className="puzzle">
+      {intro && !revealed && <p className="puzzle-intro">{intro}</p>}
+
       <div className="puzzle-stage">
         <div
           className={`puzzle-board ${solved ? "solved" : ""} ${

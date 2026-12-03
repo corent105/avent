@@ -71,7 +71,7 @@ export const DAYS: Day[] = [
     puzzleIntro:
       "Celui-ci, promis, tu le finis avant Noël 😏\n— pas comme nos 3000 pièces commencées il y a presque un an…",
     message:
-      "Avoue que tu m'as un peu laissé faire tout seul… et c'est très bien comme ça 😏\n\nC'est tout nous, ça : un peu de désordre, beaucoup de douceur, et au bout, un tableau magnifique 💛",
+      "Avoue que tu m'as un peu laissé faire tout seul… et c'est très bien comme ça 😏\n\nC'est tout nous, ça : plein de pièces différentes, beaucoup de douceur, et au bout, un tableau magnifique 💛",
   },
   { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
   { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },

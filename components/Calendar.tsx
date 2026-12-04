@@ -104,6 +104,7 @@ export default function Calendar() {
         <DayModal
           key={selected}
           day={selectedDay}
+          preview={preview}
           onClose={() => setSelected(null)}
         />
       )}

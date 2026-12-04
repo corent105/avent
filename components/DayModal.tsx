@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Day } from "@/data/days";
 import Puzzle from "./Puzzle";
+import RevealMessage from "./RevealMessage";
 
 const sprig =
   "data:image/svg+xml;utf8," +
@@ -87,9 +88,11 @@ function makeParticles(effect: Effect): Particle[] {
 export default function DayModal({
   day,
   onClose,
+  preview = false,
 }: {
   day: Day;
   onClose: () => void;
+  preview?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [videoStarted, setVideoStarted] = useState(false);
@@ -137,7 +140,19 @@ export default function DayModal({
             />
           )}
 
-          {!day.puzzle && day.image && (
+          {day.reveal && (
+            <RevealMessage
+              day={day.day}
+              reveal={day.reveal}
+              hint={day.revealHint}
+              caption={day.revealHintCaption}
+              fromHour={day.revealFromHour}
+              atHour={day.revealAtHour}
+              preview={preview}
+            />
+          )}
+
+          {!day.puzzle && !day.reveal && day.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="photo" src={day.image} alt={day.caption || ""} />
           )}
@@ -170,13 +185,13 @@ export default function DayModal({
               />
             ))}
 
-          {!day.puzzle && day.caption && (
+          {!day.puzzle && !day.reveal && day.caption && (
             <p className="caption">{day.caption}</p>
           )}
 
           {day.audio && <audio src={day.audio} controls preload="none" />}
 
-          {!day.puzzle && day.message && (
+          {!day.puzzle && !day.reveal && day.message && (
             <p className="message">{day.message}</p>
           )}
 

@@ -864,6 +864,169 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
+   Message à révélation (jour 5) — les lettres se dévoilent au fil de la
+   journée ; tant qu'elles ne le sont pas, un simple bloc « ▓ » (rien de
+   lisible dans le DOM).
+   ───────────────────────────────────────────────────────────────────────── */
+.reveal {
+  margin: 0 auto;
+}
+
+.reveal-intro {
+  margin: 0 auto 1rem;
+  max-width: 40ch;
+  font-style: italic;
+  line-height: 1.5;
+  font-size: clamp(0.92rem, 2.4vw, 1.02rem);
+  color: var(--mauve);
+}
+
+.reveal-text {
+  margin: 0.4rem auto 1.1rem;
+  max-width: 24ch;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  font-size: clamp(1.3rem, 5vw, 1.75rem);
+  color: var(--mauve-deep);
+}
+
+.rv-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rv-char {
+  display: inline-block;
+}
+
+/* Lettre révélée : elle apparaît en douceur, en se « posant ». */
+.rv-char.in {
+  animation: rvPop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes rvPop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.18em) scale(0.82);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Lettre pas encore révélée : un bloc, qui scintille doucement pour montrer
+   que « ça va venir ». La vraie lettre n'est jamais dans le DOM. */
+.rv-char.masked {
+  color: var(--rose-deep);
+  opacity: 0.5;
+  animation: rvShimmer 1.9s ease-in-out infinite;
+}
+@keyframes rvShimmer {
+  0%,
+  100% {
+    opacity: 0.32;
+    color: var(--rose);
+  }
+  50% {
+    opacity: 0.62;
+    color: var(--rose-deep);
+  }
+}
+
+.reveal-status {
+  margin: 0 auto;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--mauve);
+}
+
+.reveal-hintzone {
+  margin-top: 0.4rem;
+  animation: fade 0.5s ease;
+}
+
+.reveal-cue {
+  margin: 0 auto 0.9rem;
+  font-style: italic;
+  font-size: clamp(1rem, 3vw, 1.18rem);
+  color: var(--rose-deep);
+}
+
+.reveal-hint-btn {
+  background: var(--gold);
+  color: var(--plum);
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(226, 191, 116, 0.4);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.reveal-hint-btn:hover {
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.reveal-hint-reveal {
+  animation: fade 0.5s ease;
+}
+.reveal-hint-img {
+  margin-top: 0.4rem;
+  max-width: 260px;
+}
+
+/* Barre d'aperçu (visible seulement avec ?preview=1) : rejouer l'animation. */
+.reveal-preview {
+  margin-top: 1.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(141, 90, 126, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.reveal-preview-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  opacity: 0.7;
+}
+.reveal-replay-btn {
+  background: transparent;
+  color: var(--mauve-deep);
+  border: 1px solid rgba(141, 90, 126, 0.5);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.reveal-replay-btn:hover:not(:disabled) {
+  background: rgba(227, 183, 208, 0.25);
+  transform: translateY(-1px);
+}
+.reveal-replay-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-char.in {
+    animation: none;
+  }
+  .rv-char.masked {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
    Pied de page
    ───────────────────────────────────────────────────────────────────────── */
 .footer {

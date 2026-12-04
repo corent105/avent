@@ -35,6 +35,15 @@ export type Day = {
   puzzle?: string;
   puzzleIntro?: string;
   caption?: string;
+  // ── Message « à révélation » (jour 5) ──
+  // Les 3 champs ci-dessous sont ENCODÉS (XOR + base64) pour qu'on ne puisse
+  // PAS lire le message / l'indice en inspectant le code. Ils sont décodés à
+  // l'exécution par le composant RevealMessage.
+  reveal?: string; // le message qui se dévoile au fil de la journée
+  revealHint?: string; // chemin de la photo-indice, dévoilée à l'heure dite
+  revealHintCaption?: string; // légende sous la photo-indice
+  revealFromHour?: number; // heure de début de la révélation (défaut 6)
+  revealAtHour?: number; // heure de révélation complète + indice (défaut 14)
 };
 
 export const DAYS: Day[] = [
@@ -73,7 +82,19 @@ export const DAYS: Day[] = [
     message:
       "Avoue que tu m'as un peu laissé faire tout seul… et c'est très bien comme ça 😏\n\nC'est tout nous, ça : plein de pièces différentes, beaucoup de douceur, et au bout, un tableau magnifique 💛",
   },
-  { day: 5, title: "5 décembre", message: "Surprise à venir… 💛" },
+  {
+    day: 5,
+    title: "5 décembre",
+    // Message + indice encodés (illisibles dans le code source). Déroulé :
+    // révélation lettre par lettre de 6h à 14h, puis bouton « Voir l'indice »
+    // qui dévoile la photo (le marchepied → « prendre de la hauteur »).
+    reveal: "JwhSGExBEFICGEJcHEQDG0hBAkZOBF9QAAoXHQ0FExMCFQ1dDxEGC1gT",
+    revealHint: "QQkXCkQAWVkBAV8YXlFfB0MFH1ALWl1bCQ==",
+    revealHintCaption:
+      "OwpSHkgVH0dOF0JAHkQWCw0RGUYNEQ1FAREATlsOH0FOGEhGTgcaAV4EBRMKlq2sCwpSBkwUAhOe67W8",
+    revealFromHour: 6,
+    revealAtHour: 14,
+  },
   { day: 6, title: "6 décembre", message: "Surprise à venir… 💛" },
   { day: 7, title: "7 décembre", message: "Surprise à venir… 💛" },
   { day: 8, title: "8 décembre", message: "Surprise à venir… 💛" },
